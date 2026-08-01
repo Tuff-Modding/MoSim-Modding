@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Climbed
   m_EditorClassIdentifier: 
   elevatorHeight: 0
-  armAngle: -230
+  armAngle: 0
   climbTopAngle: 0
   climbBottomAngle: 0
