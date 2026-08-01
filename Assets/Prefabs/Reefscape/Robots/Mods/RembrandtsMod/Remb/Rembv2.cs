@@ -32,21 +32,21 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
         [SerializeField] private PidConstants droppyThingPid;
 
         [Header("Setpoints")]
-        [SerializeField] private Rembrantsetpoint stow;
-        [SerializeField] private Rembrantsetpoint l1;
-        [SerializeField] private Rembrantsetpoint l2;
-        [SerializeField] private Rembrantsetpoint l3;
-        [SerializeField] private Rembrantsetpoint l4;
-        [SerializeField] private Rembrantsetpoint lowAlgae;
-        [SerializeField] private Rembrantsetpoint highAlgae;
-        [SerializeField] private Rembrantsetpoint bargePrep;
-        [SerializeField] private Rembrantsetpoint bargePlace;
-        [SerializeField] private Rembrantsetpoint groundAlgae;
-        [SerializeField] private Rembrantsetpoint lollipop;
-        [SerializeField] private Rembrantsetpoint climb;
-        [SerializeField] private Rembrantsetpoint climbed;
-        [SerializeField] private Rembrantsetpoint climbRetract1;
-        [SerializeField] private Rembrantsetpoint climbRetract2;
+        [SerializeField] private Rembrantsetpointv2 stow;
+        [SerializeField] private Rembrantsetpointv2 l1;
+        [SerializeField] private Rembrantsetpointv2 l2;
+        [SerializeField] private Rembrantsetpointv2 l3;
+        [SerializeField] private Rembrantsetpointv2 l4;
+        [SerializeField] private Rembrantsetpointv2 lowAlgae;
+        [SerializeField] private Rembrantsetpointv2 highAlgae;
+        [SerializeField] private Rembrantsetpointv2 bargePrep;
+        [SerializeField] private Rembrantsetpointv2 bargePlace;
+        [SerializeField] private Rembrantsetpointv2 groundAlgae;
+        [SerializeField] private Rembrantsetpointv2 lollipop;
+        [SerializeField] private Rembrantsetpointv2 climb;
+        [SerializeField] private Rembrantsetpointv2 climbed;
+        [SerializeField] private Rembrantsetpointv2 climbRetract1;
+        [SerializeField] private Rembrantsetpointv2 climbRetract2;
 
         [Header("Barge Algae Variables")]
         [SerializeField] private float vertical;
@@ -135,7 +135,7 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
             algaeRollerSource.Stop();
         }
 
-        private void SetSetpoint(Rembrantsetpoint setpoint)
+        private void SetSetpoint(Rembrantsetpointv2 setpoint)
         {
             _elevatorTargetHeight = setpoint.elevatorHeight;
             _armTargetAngle = setpoint.armAngle;
@@ -533,14 +533,14 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
 
         }
 
-        private bool ElevatorAtSetpoint(Rembrantsetpoint targetSetpoint)
+        private bool ElevatorAtSetpoint(Rembrantsetpointv2 targetSetpoint)
         {
             bool elevatorAtSetpoint = Utils.InRange(elevator.GetElevatorHeight(), targetSetpoint.elevatorHeight, 2f);
 
             return elevatorAtSetpoint;
         }
 
-        private bool ArmAtSetpoint(Rembrantsetpoint targetSetpoint)
+        private bool ArmAtSetpoint(Rembrantsetpointv2 targetSetpoint)
         {
             bool armAtSetpoint = Utils.InAngularRange(arm.GetSingleAxisAngle(JointAxis.X), targetSetpoint.armAngle, 2f);
 
@@ -549,13 +549,13 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
 
 
 
-        private bool ClimbWristAtSetpoint(Rembrantsetpoint targetSetpoint)
+        private bool ClimbWristAtSetpoint(Rembrantsetpointv2 targetSetpoint)
         {
             bool climbAtSetpoint = Utils.InAngularRange(climbWrist.GetSingleAxisAngle(JointAxis.X), targetSetpoint.climbWristAngle, 2f);
 
             return climbAtSetpoint;
         }
-        private bool ClimbArmAtSetpoint(Rembrantsetpoint targetSetpoint)
+        private bool ClimbArmAtSetpoint(Rembrantsetpointv2 targetSetpoint)
         {
             bool climbAtSetpoint = Utils.InAngularRange(climbArm.GetSingleAxisAngle(JointAxis.X), targetSetpoint.climbArmAngle, 2f);
 

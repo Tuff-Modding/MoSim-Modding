@@ -9,7 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d8a12d115c28e91469126d8a99d437f9, type: 3}
+  m_Script: {fileID: 11500000, guid: 33b36804a87aad7408c1345a9d7f0b47, type: 3}
   m_Name: L4Place
   m_EditorClassIdentifier: 
   elevatorHeight: 59
+  armAngle: 0
+  climbTopAngle: 0
+  climbBottomAngle: 0

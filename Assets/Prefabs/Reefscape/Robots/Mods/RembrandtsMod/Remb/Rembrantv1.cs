@@ -19,6 +19,8 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
 
         [SerializeField] private GenericElevator elevator;
         [SerializeField] private GenericJoint arm;
+        [SerializeField] private GenericJoint climbTop;
+        [SerializeField] private GenericJoint climbBottom;
         // [SerializeField] private GenericJoint climbArm;
         // [SerializeField] private GenericJoint climbWrist;
         // [SerializeField] private GenericJoint droppyThing;
@@ -27,28 +29,30 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
         [Header("Pids")]
         [SerializeField] private PidConstants armPid;
         [SerializeField] private PidConstants elevatorPid;
+        [SerializeField] private PidConstants climbTopPid;
+        [SerializeField] private PidConstants climbBottomPid;
         // [SerializeField] private PidConstants climbArmPid;
         // [SerializeField] private PidConstants climbWristPid;
         // [SerializeField] private PidConstants droppyThingPid;
 
         [Header("Setpoints")]
-        [SerializeField] private Rembrantsetpoint stow;
+        [SerializeField] private Rembrantsetpointv1 stow;
 
-        [SerializeField] private Rembrantsetpoint intake;
-        [SerializeField] private Rembrantsetpoint l1;
-        [SerializeField] private Rembrantsetpoint l2;
-        [SerializeField] private Rembrantsetpoint l3;
-        [SerializeField] private Rembrantsetpoint l4;
-        [SerializeField] private Rembrantsetpoint lowAlgae;
-        [SerializeField] private Rembrantsetpoint highAlgae;
-        [SerializeField] private Rembrantsetpoint bargePrep;
-        [SerializeField] private Rembrantsetpoint bargePlace;
-        [SerializeField] private Rembrantsetpoint groundAlgae;
-        [SerializeField] private Rembrantsetpoint lollipop;
-        [SerializeField] private Rembrantsetpoint climb;
-        [SerializeField] private Rembrantsetpoint climbed;
-        [SerializeField] private Rembrantsetpoint climbRetract1;
-        [SerializeField] private Rembrantsetpoint climbRetract2;
+        [SerializeField] private Rembrantsetpointv1 intake;
+        [SerializeField] private Rembrantsetpointv1 l1;
+        [SerializeField] private Rembrantsetpointv1 l2;
+        [SerializeField] private Rembrantsetpointv1 l3;
+        [SerializeField] private Rembrantsetpointv1 l4;
+        [SerializeField] private Rembrantsetpointv1 lowAlgae;
+        [SerializeField] private Rembrantsetpointv1 highAlgae;
+        [SerializeField] private Rembrantsetpointv1 bargePrep;
+        [SerializeField] private Rembrantsetpointv1 bargePlace;
+        [SerializeField] private Rembrantsetpointv1 groundAlgae;
+        [SerializeField] private Rembrantsetpointv1 lollipop;
+        [SerializeField] private Rembrantsetpointv1 climb;
+        [SerializeField] private Rembrantsetpointv1 climbed;
+        [SerializeField] private Rembrantsetpointv1 climbRetract1;
+        [SerializeField] private Rembrantsetpointv1 climbRetract2;
 
         [Header("Barge Algae Variables")]
         // [SerializeField] private float vertical;
@@ -90,9 +94,8 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
 
         private float _elevatorTargetHeight;
         private float _armTargetAngle;
-        private float _climbArmTargetAngle;
-        private float _climbWristTargetAngle;
-        private float _droppyThingTargetAngle;
+        private float _climbTopTargetAngle;
+        private float _climbBottomTargetAngle;
         private string intakeSetpoint;
         private bool _alreadyPlaced = false;
         private bool algaeSpinning = false;
@@ -105,9 +108,13 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
             _elevatorTargetHeight = 0;
             _armTargetAngle = 0;
             arm.SetPid(armPid);
+
+            _climbTopTargetAngle = 0;
+            climbTop.SetPid(climbTopPid);
+            _climbBottomTargetAngle = 0;
+            climbBottom.SetPid(climbBottomPid);
             RobotGamePieceController.SetPreload(coralStowState);
             _coralController = RobotGamePieceController.GetPieceByName(ReefscapeGamePieceType.Coral.ToString());
-            Debug.Log("Setti spaghetti");
             _coralController.gamePieceStates = new[]
             {
                 coralStowState
@@ -116,16 +123,20 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
         }
 
 
-        private void SetSetpoint(Rembrantsetpoint setpoint)
+        private void SetSetpoint(Rembrantsetpointv1 setpoint)
         {
             _elevatorTargetHeight = setpoint.elevatorHeight;
             _armTargetAngle = setpoint.armAngle;
+            _climbTopTargetAngle = setpoint.climbTopAngle;
+            _climbBottomTargetAngle = setpoint.climbBottomAngle;
         }
 
         private void UpdateSetpoints()
         {
             elevator.SetTarget(_elevatorTargetHeight);
             arm.SetTargetAngle(_armTargetAngle).withAxis(JointAxis.X);
+            climbTop.SetTargetAngle(_climbTopTargetAngle).withAxis(JointAxis.X);
+            climbBottom.SetTargetAngle(_climbBottomTargetAngle).withAxis(JointAxis.X);
         }
         private void FixedUpdate()
         {
@@ -174,10 +185,10 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
                     SetSetpoint(stow);
                     break;
                 case ReefscapeSetpoints.Climb:
-                    SetSetpoint(stow);
+                    SetSetpoint(climb);
                     break;
                 case ReefscapeSetpoints.Climbed:
-                    SetSetpoint(stow);
+                    SetSetpoint(climbed);
                     break;
             }
             UpdateSetpoints();
