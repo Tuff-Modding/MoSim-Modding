@@ -111,7 +111,7 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
 
             _climbTopTargetAngle = 0;
             climbTop.SetPid(climbTopPid);
-            _climbBottomTargetAngle = 0;
+            _climbBottomTargetAngle = -67;
             climbBottom.SetPid(climbBottomPid);
             RobotGamePieceController.SetPreload(coralStowState);
             _coralController = RobotGamePieceController.GetPieceByName(ReefscapeGamePieceType.Coral.ToString());
@@ -128,7 +128,11 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
             _elevatorTargetHeight = setpoint.elevatorHeight;
             _armTargetAngle = setpoint.armAngle;
             _climbTopTargetAngle = setpoint.climbTopAngle;
-            _climbBottomTargetAngle = setpoint.climbBottomAngle;
+
+            if (Utils.InAngularRange(climbTop.GetSingleAxisAngle(JointAxis.X), -83, 1f))
+            {
+                _climbBottomTargetAngle = setpoint.climbBottomAngle;
+            }
         }
 
         private void UpdateSetpoints()

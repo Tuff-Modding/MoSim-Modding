@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   elevatorHeight: 0
   armAngle: 0
-  climbTopAngle: 0
-  climbBottomAngle: 0
+  climbTopAngle: -100
+  climbBottomAngle: -67
