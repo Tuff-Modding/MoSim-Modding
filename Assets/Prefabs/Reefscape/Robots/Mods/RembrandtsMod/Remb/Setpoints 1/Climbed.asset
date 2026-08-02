@@ -15,4 +15,4 @@ MonoBehaviour:
   elevatorHeight: 0
   armAngle: 0
   climbTopAngle: -100
-  climbBottomAngle: 0
+  climbBottomAngle: -5

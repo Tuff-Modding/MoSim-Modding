@@ -21,6 +21,8 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
         [SerializeField] private GenericJoint arm;
         [SerializeField] private GenericJoint climbTop;
         [SerializeField] private GenericJoint climbBottom;
+        [SerializeField] private GenericAnimationJoint climbBend1;
+        [SerializeField] private GenericAnimationJoint climbBend2;
         // [SerializeField] private GenericJoint climbArm;
         // [SerializeField] private GenericJoint climbWrist;
         // [SerializeField] private GenericJoint droppyThing;
@@ -196,6 +198,15 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
                     break;
             }
             UpdateSetpoints();
+
+            climbBend1.springAxis = JointAxis.Z;
+            climbBend2.springAxis = JointAxis.Z;
+            climbBend1.allowedDirection = -1;
+            climbBend2.allowedDirection = 1;
+            climbBend1.allowedVelocity = 100;
+            climbBend2.allowedVelocity = 100;
+            climbBend1.SpringLoaded();
+            climbBend2.SpringLoaded();
         }
     }
 }
