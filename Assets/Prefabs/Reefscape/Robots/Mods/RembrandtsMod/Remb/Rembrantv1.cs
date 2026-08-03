@@ -102,6 +102,8 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
         private bool _alreadyPlaced = false;
         private bool algaeSpinning = false;
 
+        private bool hasClimbed = false;
+
         protected override void Start()
         {
 
@@ -111,7 +113,7 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
             _armTargetAngle = 0;
             arm.SetPid(armPid);
 
-            _climbTopTargetAngle = 0;
+            _climbTopTargetAngle = -100;
             climbTop.SetPid(climbTopPid);
             _climbBottomTargetAngle = -67;
             climbBottom.SetPid(climbBottomPid);
@@ -127,22 +129,30 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
 
         private void SetSetpoint(Rembrantsetpointv1 setpoint)
         {
-            _elevatorTargetHeight = setpoint.elevatorHeight;
-            _armTargetAngle = setpoint.armAngle;
-            _climbTopTargetAngle = setpoint.climbTopAngle;
-
-            if (Utils.InAngularRange(climbTop.GetSingleAxisAngle(JointAxis.X), -83, 1f))
+            if (!hasClimbed)
             {
-                _climbBottomTargetAngle = setpoint.climbBottomAngle;
+                if (CurrentSetpoint == ReefscapeSetpoints.Climbed || CurrentSetpoint == ReefscapeSetpoints.Climb) {
+                    _climbTopTargetAngle = setpoint.climbTopAngle;
+                    if (Utils.InAngularRange(climbTop.GetSingleAxisAngle(JointAxis.X), -83, 1f))
+                    {
+                        _climbBottomTargetAngle = setpoint.climbBottomAngle;
+                    }
+                }
+
+                _elevatorTargetHeight = setpoint.elevatorHeight;
+                _armTargetAngle = setpoint.armAngle;
+            }
+            if (CurrentSetpoint == ReefscapeSetpoints.Climbed) {
+                hasClimbed = true;
             }
         }
 
         private void UpdateSetpoints()
         {
-            elevator.SetTarget(_elevatorTargetHeight);
-            arm.SetTargetAngle(_armTargetAngle).withAxis(JointAxis.X);
             climbTop.SetTargetAngle(_climbTopTargetAngle).withAxis(JointAxis.X);
             climbBottom.SetTargetAngle(_climbBottomTargetAngle).withAxis(JointAxis.X);
+            elevator.SetTarget(_elevatorTargetHeight);
+            arm.SetTargetAngle(_armTargetAngle).withAxis(JointAxis.X);
         }
         private void FixedUpdate()
         {
@@ -158,29 +168,30 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
                     _coralController.SetTargetState(coralStowState);
                     break;
                 case ReefscapeSetpoints.Place:
-                    SetSetpoint(stow);
+                    // SetSetpoint(stow);
+                    PlacePiece();
                     break;
                 case ReefscapeSetpoints.L1:
-                    SetSetpoint(stow);
+                    SetSetpoint(l1);
                     break;
                 case ReefscapeSetpoints.Stack:
                     SetSetpoint(stow);
                     break;
                 case ReefscapeSetpoints.L2:
-                    SetSetpoint(stow);
+                    SetSetpoint(l2);
                     break;
                 case ReefscapeSetpoints.LowAlgae:
                     SetSetpoint(stow);
 
                     break;
                 case ReefscapeSetpoints.L3:
-                    SetSetpoint(stow);
+                    SetSetpoint(l3);
                     break;
                 case ReefscapeSetpoints.HighAlgae:
                     SetSetpoint(stow);
                     break;
                 case ReefscapeSetpoints.L4:
-                    SetSetpoint(stow);
+                    SetSetpoint(l4);
                     break;
                 case ReefscapeSetpoints.Processor:
                     break;
@@ -207,6 +218,16 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
             climbBend2.allowedVelocity = 100;
             climbBend1.SpringLoaded();
             climbBend2.SpringLoaded();
+        }
+
+
+
+
+
+
+        private void PlacePiece()
+        {
+            _coralController.ReleaseGamePieceWithForce(new Vector3(0, 0, 5));
         }
     }
 }
