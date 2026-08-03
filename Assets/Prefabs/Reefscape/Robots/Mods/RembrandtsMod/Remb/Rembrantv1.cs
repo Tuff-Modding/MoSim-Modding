@@ -63,10 +63,12 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
 
         // [Header("Intakes")]
         [SerializeField] private ReefscapeGamePieceIntake coralIntake;
+        [SerializeField] private ReefscapeGamePieceIntake algaeIntake;
         // [SerializeField] private ReefscapeGamePieceIntake algaeIntake;
 
         [Header("Game Piece States")]
         [SerializeField] private GamePieceState coralStowState;
+        [SerializeField] private GamePieceState algaeStowState;
         // [SerializeField] private GamePieceState coralL4State;
         // [SerializeField] private GamePieceState algaeStowState;
         // [SerializeField] private GenericAnimationJoint[] algaeRollers;
@@ -119,11 +121,18 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
             climbBottom.SetPid(climbBottomPid);
             RobotGamePieceController.SetPreload(coralStowState);
             _coralController = RobotGamePieceController.GetPieceByName(ReefscapeGamePieceType.Coral.ToString());
+            _algaeController = RobotGamePieceController.GetPieceByName(ReefscapeGamePieceType.Algae.ToString());
             _coralController.gamePieceStates = new[]
             {
                 coralStowState
             };
             _coralController.intakes.Add(coralIntake);
+            _algaeController.intakes.Add(algaeIntake);
+
+            _algaeController.gamePieceStates = new[]
+            {
+                algaeStowState
+            };
         }
 
 
@@ -157,6 +166,7 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
         private void FixedUpdate()
         {
             _coralController.SetTargetState(coralStowState);
+            _algaeController.SetTargetState(algaeStowState);
             switch (CurrentSetpoint)
             {
                 case ReefscapeSetpoints.Stow:
@@ -166,6 +176,8 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
                     SetSetpoint(intake);
                     _coralController.RequestIntake(coralIntake, true);
                     _coralController.SetTargetState(coralStowState);
+                    _algaeController.RequestIntake(algaeIntake, true);
+                    _algaeController.SetTargetState(algaeStowState);
                     break;
                 case ReefscapeSetpoints.Place:
                     // SetSetpoint(stow);
@@ -228,6 +240,7 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
         private void PlacePiece()
         {
             _coralController.ReleaseGamePieceWithForce(new Vector3(0, 0, 5));
+            _algaeController.ReleaseGamePieceWithForce(new Vector3(0, 0, 5));
         }
     }
 }

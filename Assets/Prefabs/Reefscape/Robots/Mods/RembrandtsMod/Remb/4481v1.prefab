@@ -58052,12 +58052,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2351322803481951570}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.96072906, y: -0, z: -0, w: -0.27748802}
-  m_LocalPosition: {x: 0.0042, y: -0.3049, z: 0.03}
+  m_LocalRotation: {x: -0.96072906, y: -0, z: -0, w: -0.27748805}
+  m_LocalPosition: {x: 0.0041999817, y: -0.30490005, z: 0.029999956}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8854381452328574634}
+  m_Father: {fileID: 8269428861017517537}
   m_LocalEulerAnglesHint: {x: -212.22101, y: 0, z: 0}
 --- !u!1 &2355343488357503025
 GameObject:
@@ -62915,11 +62915,19 @@ MonoBehaviour:
   climbRetract1: {fileID: 11400000, guid: b5cd6c3b623ec40908eca252a22736bc, type: 2}
   climbRetract2: {fileID: 11400000, guid: f160c6e0f9dd24183a01bf1a638f03aa, type: 2}
   coralIntake: {fileID: 682584503920355666}
+  algaeIntake: {fileID: 3673809679782353917}
   coralStowState:
     name: coralStowState
     stateNum: 1
     stateMoveSpeed: 25
     stateTarget: {fileID: 5115326739544111103}
+    smoothHandoff: 0
+    angularSpeed: 15
+  algaeStowState:
+    name: algaeStowState
+    stateNum: 1
+    stateMoveSpeed: 25
+    stateTarget: {fileID: 676695642008191555}
     smoothHandoff: 0
     angularSpeed: 15
 --- !u!114 &8885622723722873958
@@ -67132,10 +67140,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7226368700132552718}
-  - {fileID: 5115326739544111103}
   - {fileID: 2062526288606426338}
-  - {fileID: 4885694314244765008}
+  - {fileID: 8269428861017517537}
+  - {fileID: 2498287483526643946}
   m_Father: {fileID: 4952010541989287428}
   m_LocalEulerAnglesHint: {x: 51.5, y: 0, z: 0}
 --- !u!54 &298771013980221849
@@ -106986,6 +106993,37 @@ Transform:
   m_Children:
   - {fileID: 630496563982307364}
   m_Father: {fileID: 4430983242857793193}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4294750451268492738
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5498562163144253706}
+  m_Layer: 6
+  m_Name: algaeIntakeColliders
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5498562163144253706
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4294750451268492738}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2498287483526643946}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4300649573302295407
 GameObject:
@@ -157246,6 +157284,93 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &6307592077570997081
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2566029989937105431}
+  - component: {fileID: 5620386372834116357}
+  - component: {fileID: 3673809679782353917}
+  m_Layer: 6
+  m_Name: Algae Intake Trigger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2566029989937105431
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6307592077570997081}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.044571187, y: -0, z: -0, w: 0.9990063}
+  m_LocalPosition: {x: 0.0039, y: -0.024, z: 0.335}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2498287483526643946}
+  m_LocalEulerAnglesHint: {x: 5.109, y: 0, z: 0}
+--- !u!65 &5620386372834116357
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6307592077570997081}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.21, y: 0.313717, z: 0.05}
+  m_Center: {x: 0, y: -0.006858565, z: -3.9359616e-10}
+--- !u!114 &3673809679782353917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6307592077570997081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fff788c5b97046ee9e9e8f7f33701499, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  intakeCollider:
+  - {fileID: 5620386372834116357}
+  gamePieces: {fileID: 0}
+  hasGamePiece: 0
+  requestIntake: 1
+  pieceName: 
+  intakeSpeed: 10
+  intakeForce: 10
+  usePlanarTolerancing: 0
+  boxExtents: {x: 0, y: 0, z: 0}
+  maxDistance: 30
+  accuracy: 10
+  lockXAxis: 0
+  lockYAxis: 0
+  lockZAxis: 0
+  roationForce: 0
+  maxRotationSpeed: 0
+  useRotaion: 1
+  smoothHandoff: 1
+  target: {fileID: 2566029989937105431}
+  securedGamePiece: 0
 --- !u!1 &6309348297191366795
 GameObject:
   m_ObjectHideFlags: 0
@@ -190528,6 +190653,37 @@ Transform:
   - {fileID: 3472290359875892852}
   m_Father: {fileID: 8468804548403738333}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7685273066961171769
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 676695642008191555}
+  m_Layer: 6
+  m_Name: Algae Intake Setpoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &676695642008191555
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7685273066961171769}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.051, z: 0.457}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2498287483526643946}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7691210360800690441
 GameObject:
   m_ObjectHideFlags: 0
@@ -192827,12 +192983,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7785550383833653280}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.24759093, y: 0, z: 0, w: 0.96886474}
-  m_LocalPosition: {x: 0, y: -0.2761, z: 0.0834}
+  m_LocalRotation: {x: -0.24759091, y: -0, z: -0, w: 0.96886474}
+  m_LocalPosition: {x: 0, y: -0.27609998, z: 0.083399996}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8854381452328574634}
+  m_Father: {fileID: 8269428861017517537}
   m_LocalEulerAnglesHint: {x: -28.67, y: 0, z: 0}
 --- !u!114 &682584503920355666
 MonoBehaviour:
@@ -196404,7 +196560,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4885694314244765008}
   m_Layer: 6
-  m_Name: intakecolliders
+  m_Name: coralIntakeColliders
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -196418,7 +196574,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7945132889261357691}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -196427,7 +196583,7 @@ Transform:
   - {fileID: 1343590549726941529}
   - {fileID: 8996462375281079564}
   - {fileID: 2202677737492582507}
-  m_Father: {fileID: 8854381452328574634}
+  m_Father: {fileID: 8269428861017517537}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7949909934588649658
 GameObject:
@@ -213819,6 +213975,40 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &8604582601863171840
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2498287483526643946}
+  m_Layer: 6
+  m_Name: Algae
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2498287483526643946
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8604582601863171840}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5498562163144253706}
+  - {fileID: 2566029989937105431}
+  - {fileID: 676695642008191555}
+  m_Father: {fileID: 8854381452328574634}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8606335566602435770
 GameObject:
   m_ObjectHideFlags: 0
@@ -213904,6 +214094,40 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &8606597508498558719
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8269428861017517537}
+  m_Layer: 6
+  m_Name: Coral
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8269428861017517537
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8606597508498558719}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7226368700132552718}
+  - {fileID: 5115326739544111103}
+  - {fileID: 4885694314244765008}
+  m_Father: {fileID: 8854381452328574634}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8607013802953132528
 GameObject:
   m_ObjectHideFlags: 0
