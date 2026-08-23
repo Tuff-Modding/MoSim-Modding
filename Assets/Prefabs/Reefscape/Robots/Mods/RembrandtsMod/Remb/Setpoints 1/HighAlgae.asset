@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33b36804a87aad7408c1345a9d7f0b47, type: 3}
   m_Name: HighAlgae
   m_EditorClassIdentifier: 
-  elevatorHeight: 15.2
-  armAngle: -27.5
+  elevatorHeight: 7.57
+  armAngle: -17.7
   climbTopAngle: 0
   climbBottomAngle: 0

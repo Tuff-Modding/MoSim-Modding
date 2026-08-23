@@ -62867,7 +62867,7 @@ MonoBehaviour:
     <RequireIntaking>k__BackingField: 1
     <TargetTransform>k__BackingField: {fileID: 7226368700132552718}
     <DrawDebugLines>k__BackingField: 0
-  superCycler: 0
+  superCycler: 1
   elevator: {fileID: 1582552270962993429}
   arm: {fileID: 8929655184883175753}
   climbTop: {fileID: 7415894242110314535}
@@ -62930,6 +62930,10 @@ MonoBehaviour:
     stateTarget: {fileID: 676695642008191555}
     smoothHandoff: 0
     angularSpeed: 15
+  EEcolliders: []
+  vertical: 6
+  horizontal: 1.2
+  bargeDelay: 0
 --- !u!114 &8885622723722873958
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -157311,7 +157315,7 @@ Transform:
   m_GameObject: {fileID: 6307592077570997081}
   serializedVersion: 2
   m_LocalRotation: {x: 0.044571187, y: -0, z: -0, w: 0.9990063}
-  m_LocalPosition: {x: 0.0039, y: -0.024, z: 0.335}
+  m_LocalPosition: {x: 0.0039, y: -0.0831, z: 0.3297}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -157336,8 +157340,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.21, y: 0.313717, z: 0.05}
-  m_Center: {x: 0, y: -0.006858565, z: -3.9359616e-10}
+  m_Size: {x: 0.21, y: 0.074646376, z: 0.07355911}
+  m_Center: {x: 0, y: -0.13595493, z: -0.0026617702}
 --- !u!114 &3673809679782353917
 MonoBehaviour:
   m_ObjectHideFlags: 0

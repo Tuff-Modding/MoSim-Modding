@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: BargePrep
   m_EditorClassIdentifier: 
   elevatorHeight: 32.4
-  armAngle: 0
+  armAngle: -103.23
   climbTopAngle: 0
   climbBottomAngle: 0

@@ -56,11 +56,6 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
         [SerializeField] private Rembrantsetpointv1 climbRetract1;
         [SerializeField] private Rembrantsetpointv1 climbRetract2;
 
-        [Header("Barge Algae Variables")]
-        // [SerializeField] private float vertical;
-        // [SerializeField] private float horizontal;
-        // [SerializeField] private float bargeDelay;
-
         // [Header("Intakes")]
         [SerializeField] private ReefscapeGamePieceIntake coralIntake;
         [SerializeField] private ReefscapeGamePieceIntake algaeIntake;
@@ -69,6 +64,13 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
         [Header("Game Piece States")]
         [SerializeField] private GamePieceState coralStowState;
         [SerializeField] private GamePieceState algaeStowState;
+        [SerializeField] private Collider[] EEcolliders;
+
+
+        [Header("Barge Algae Variables")]
+        [SerializeField] private float vertical;
+        [SerializeField] private float horizontal;
+        [SerializeField] private float bargeDelay;
         // [SerializeField] private GamePieceState coralL4State;
         // [SerializeField] private GamePieceState algaeStowState;
         // [SerializeField] private GenericAnimationJoint[] algaeRollers;
@@ -140,7 +142,8 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
         {
             if (!hasClimbed)
             {
-                if (CurrentSetpoint == ReefscapeSetpoints.Climbed || CurrentSetpoint == ReefscapeSetpoints.Climb) {
+                if (CurrentSetpoint == ReefscapeSetpoints.Climbed || CurrentSetpoint == ReefscapeSetpoints.Climb)
+                {
                     _climbTopTargetAngle = setpoint.climbTopAngle;
                     if (Utils.InAngularRange(climbTop.GetSingleAxisAngle(JointAxis.X), -83, 1f))
                     {
@@ -151,7 +154,8 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
                 _elevatorTargetHeight = setpoint.elevatorHeight;
                 _armTargetAngle = setpoint.armAngle;
             }
-            if (CurrentSetpoint == ReefscapeSetpoints.Climbed) {
+            if (CurrentSetpoint == ReefscapeSetpoints.Climbed)
+            {
                 hasClimbed = true;
             }
         }
@@ -173,34 +177,36 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
                     SetSetpoint(stow);
                     break;
                 case ReefscapeSetpoints.Intake:
-                    SetSetpoint(intake);
+                    IntakePiece();
                     _coralController.RequestIntake(coralIntake, true);
-                    _coralController.SetTargetState(coralStowState);
-                    _algaeController.RequestIntake(algaeIntake, true);
-                    _algaeController.SetTargetState(algaeStowState);
                     break;
                 case ReefscapeSetpoints.Place:
-                    // SetSetpoint(stow);
+                    if (LastSetpoint == ReefscapeSetpoints.Barge)
+                        {
+                            StartCoroutine(ScoreBargeAlgae());
+
+                            break;
+                        }
                     PlacePiece();
                     break;
                 case ReefscapeSetpoints.L1:
                     SetSetpoint(l1);
                     break;
                 case ReefscapeSetpoints.Stack:
-                    SetSetpoint(stow);
                     break;
                 case ReefscapeSetpoints.L2:
                     SetSetpoint(l2);
                     break;
                 case ReefscapeSetpoints.LowAlgae:
-                    SetSetpoint(stow);
-
+                    SetSetpoint(lowAlgae);
+                        _algaeController.RequestIntake(algaeIntake, IntakeAction.IsPressed());
                     break;
                 case ReefscapeSetpoints.L3:
                     SetSetpoint(l3);
                     break;
                 case ReefscapeSetpoints.HighAlgae:
-                    SetSetpoint(stow);
+                    SetSetpoint(highAlgae);
+                        _algaeController.RequestIntake(algaeIntake, IntakeAction.IsPressed());
                     break;
                 case ReefscapeSetpoints.L4:
                     SetSetpoint(l4);
@@ -208,10 +214,9 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
                 case ReefscapeSetpoints.Processor:
                     break;
                 case ReefscapeSetpoints.Barge:
-                    SetSetpoint(stow);
+                    SetSetpoint(bargePrep);
                     break;
                 case ReefscapeSetpoints.RobotSpecial:
-                    SetSetpoint(stow);
                     break;
                 case ReefscapeSetpoints.Climb:
                     SetSetpoint(climb);
@@ -239,8 +244,63 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
 
         private void PlacePiece()
         {
-            _coralController.ReleaseGamePieceWithForce(new Vector3(0, 0, 5));
-            _algaeController.ReleaseGamePieceWithForce(new Vector3(0, 0, 5));
+            if (CurrentRobotMode == ReefscapeRobotMode.Coral) {
+                if (_coralController.HasPiece())
+                {
+                    _coralController.ReleaseGamePieceWithForce(new Vector3(0, 0, 5));
+                }
+            } else if (CurrentRobotMode == ReefscapeRobotMode.Algae)
+            {
+                if (_algaeController.HasPiece())
+                {
+
+                    if (LastSetpoint == ReefscapeSetpoints.Barge)
+                    {
+                        _coralController.ReleaseGamePieceWithContinuedForce(new Vector3(0, 0, 7), 0.15f, 0.9f);
+                        _algaeController.ReleaseGamePieceWithForce(new Vector3(0, horizontal, vertical));
+
+                    }
+                    else
+                    {
+                        _algaeController.ReleaseGamePieceWithForce(new Vector3(0, 0, 5));
+                    }
+                }
+            }
+        }
+        
+        public IEnumerator ScoreBargeAlgae()
+        {
+            if (!algaePlaced)
+            {
+                SetSetpoint(bargePlace);
+                foreach (var col in EEcolliders)
+                {
+                    col.enabled = false;
+                }
+
+                yield return new WaitForSeconds(bargeDelay);
+
+                PlacePiece();
+
+                yield return new WaitForSeconds(0.3f);
+                foreach (var col in EEcolliders)
+                {
+                    col.enabled = true;
+                }
+
+            }
+        }
+
+        private void IntakePiece()
+        {
+            // if (CurrentRobotMode == ReefscapeRobotMode.Coral)
+            // {
+            //     SetSetpoint(intake);
+            // }
+                _coralController.RequestIntake(coralIntake, true);
+                _coralController.SetTargetState(coralStowState);
+                _algaeController.RequestIntake(algaeIntake, true);
+                _algaeController.SetTargetState(algaeStowState);
         }
     }
 }
