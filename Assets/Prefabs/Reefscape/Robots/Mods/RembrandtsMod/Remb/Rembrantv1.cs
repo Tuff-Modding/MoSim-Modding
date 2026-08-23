@@ -171,6 +171,11 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
         {
             _coralController.SetTargetState(coralStowState);
             _algaeController.SetTargetState(algaeStowState);
+            if (!OuttakeAction.IsPressed())
+            {
+                algaePlaced = false;
+
+            }
             switch (CurrentSetpoint)
             {
                 case ReefscapeSetpoints.Stow:
@@ -178,15 +183,16 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
                     break;
                 case ReefscapeSetpoints.Intake:
                     IntakePiece();
+                    SetSetpoint(intake);
                     _coralController.RequestIntake(coralIntake, true);
                     break;
                 case ReefscapeSetpoints.Place:
                     if (LastSetpoint == ReefscapeSetpoints.Barge)
                         {
                             StartCoroutine(ScoreBargeAlgae());
-
                             break;
                         }
+                    algaePlaced=true;
                     PlacePiece();
                     break;
                 case ReefscapeSetpoints.L1:
@@ -244,28 +250,17 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
 
         private void PlacePiece()
         {
-            if (CurrentRobotMode == ReefscapeRobotMode.Coral) {
-                if (_coralController.HasPiece())
+            if (_algaeController.HasPiece() && ((CurrentRobotMode == ReefscapeRobotMode.Algae) || (!_coralController.HasPiece() && LastSetpoint == ReefscapeSetpoints.Barge)))
+            {
+                _algaeController.ReleaseGamePieceWithForce(new Vector3(0, horizontal, vertical));
+            }
+            else if (CurrentRobotMode == ReefscapeRobotMode.Algae)
+            {
+                _algaeController.ReleaseGamePieceWithForce(new Vector3(0, 2, 0));
+            }else if (_coralController.HasPiece())
                 {
                     _coralController.ReleaseGamePieceWithForce(new Vector3(0, 0, 5));
                 }
-            } else if (CurrentRobotMode == ReefscapeRobotMode.Algae)
-            {
-                if (_algaeController.HasPiece())
-                {
-
-                    if (LastSetpoint == ReefscapeSetpoints.Barge)
-                    {
-                        _coralController.ReleaseGamePieceWithContinuedForce(new Vector3(0, 0, 7), 0.15f, 0.9f);
-                        _algaeController.ReleaseGamePieceWithForce(new Vector3(0, horizontal, vertical));
-
-                    }
-                    else
-                    {
-                        _algaeController.ReleaseGamePieceWithForce(new Vector3(0, 0, 5));
-                    }
-                }
-            }
         }
         
         public IEnumerator ScoreBargeAlgae()
@@ -273,30 +268,16 @@ namespace Prefabs.Reefscape.Robots.Mods._4481.Remb
             if (!algaePlaced)
             {
                 SetSetpoint(bargePlace);
-                foreach (var col in EEcolliders)
-                {
-                    col.enabled = false;
-                }
 
                 yield return new WaitForSeconds(bargeDelay);
 
                 PlacePiece();
-
-                yield return new WaitForSeconds(0.3f);
-                foreach (var col in EEcolliders)
-                {
-                    col.enabled = true;
-                }
 
             }
         }
 
         private void IntakePiece()
         {
-            // if (CurrentRobotMode == ReefscapeRobotMode.Coral)
-            // {
-            //     SetSetpoint(intake);
-            // }
                 _coralController.RequestIntake(coralIntake, true);
                 _coralController.SetTargetState(coralStowState);
                 _algaeController.RequestIntake(algaeIntake, true);

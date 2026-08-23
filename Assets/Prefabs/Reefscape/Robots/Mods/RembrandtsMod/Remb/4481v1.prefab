@@ -62434,7 +62434,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40c9f738d2c54a48ad3e959efd15d13b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cageScoringTrigger: {fileID: 0}
+  cageScoringTrigger: {fileID: 5556581760831936949}
   autoClimbTriggers: []
 --- !u!114 &-8160760861287741396
 MonoBehaviour:
@@ -152515,6 +152515,59 @@ Transform:
   - {fileID: 3839764428784870251}
   m_Father: {fileID: 4430983242857793193}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6143843547969537635
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3517104175632175798}
+  - component: {fileID: 5556581760831936949}
+  m_Layer: 6
+  m_Name: ClimbTrigger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3517104175632175798
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6143843547969537635}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4231021581855316496}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &5556581760831936949
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6143843547969537635}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.20551726, y: 0.05533664, z: 0.14632867}
+  m_Center: {x: -0.0027249195, y: 0.18431467, z: 0.05176144}
 --- !u!1 &6144046675815251799
 GameObject:
   m_ObjectHideFlags: 0
@@ -192365,7 +192418,7 @@ MonoBehaviour:
   intakeSpeed: 10
   intakeForce: 10
   usePlanarTolerancing: 1
-  boxExtents: {x: 7.07, y: 5.71, z: 2.47}
+  boxExtents: {x: 9.07, y: 7.28, z: 4.44}
   maxDistance: 5
   accuracy: 15
   lockXAxis: 0
@@ -223790,6 +223843,7 @@ Transform:
   - {fileID: 2985491035458300530}
   - {fileID: 5116984139048999843}
   - {fileID: 2131001167079142116}
+  - {fileID: 3517104175632175798}
   m_Father: {fileID: 3761708946114553896}
   m_LocalEulerAnglesHint: {x: -100, y: 0, z: 0}
 --- !u!54 &944167583678252716
